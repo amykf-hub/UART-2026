@@ -297,4 +297,4 @@ begin
 
 				
 
-end architecture behavorial;
+end architecture rtl;
