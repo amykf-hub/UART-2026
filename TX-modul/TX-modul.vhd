@@ -6,6 +6,9 @@ entity tx_modul is
 	port (
 		clk 				: in std_logic;
 		rst 				: in std_logic;
+		
+		parity_control : in std_logic;
+		
 		tx_baud		 	: in std_logic;
 		tx_start		 	: in std_logic;
 		tx_in 			: in std_logic_vector(7 downto 0);
@@ -23,7 +26,7 @@ architecture RTL of tx_modul is
 	
 		
 begin
-	p1_process: process(clk, rst)
+	p1_process: process(clk,rst)
 
 		variable parity_bit : std_logic;
 		
@@ -45,7 +48,7 @@ begin
 					tx_data <= tx_in;
 					tx_busy <= '1';
 					state <= START;
-							
+						
 			elsif tx_baud = '1' then
 			
 					case state is
@@ -65,8 +68,13 @@ begin
 							tx_out <= tx_data(bit_count);
 							
 							if bit_count = 7 then
-								bit_count <= 0;								
-								state <= PARITY;
+								bit_count <= 0;	
+								
+								if parity_control = '1' then
+									state <= PARITY;
+								else
+									state <= STOPP;
+								end if;
 							else
 								bit_count <= bit_count + 1;
 							end if;
@@ -80,13 +88,13 @@ begin
 																  xor tx_data(5)
 																  xor tx_data(6) 
 																  xor tx_data(7);
-								tx_out <= parity_bit;
-								state <= STOPP;
+								tx_out 	<= parity_bit;
+								state 	<= STOPP;
 								
 						when STOPP =>
-							tx_out <= '1';
-							state <= IDLE;
-							tx_busy <= '0';
+							tx_out 	<= '1';
+							state 	<= IDLE;
+							tx_busy 	<= '0';
 							
 					end case;
 			end if;
