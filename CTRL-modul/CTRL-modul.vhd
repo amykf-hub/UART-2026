@@ -22,7 +22,7 @@ entity CTRL_modul is
 		  -----------------FIFO Buffer signaler------------------------------
 		  read_data			: in std_logic_vector(7 downto 0);
 		  
-		  --FIFO buffer flags
+		  -----------------FIFO buffer flags---------------------------------
 		  read_valid		: in std_logic;
 		  read_en			: out std_logic;
 		  
@@ -30,7 +30,7 @@ entity CTRL_modul is
 		  led_blink 		: out std_logic; --Led som viser når data er mottat
 		  btn_in 			: in std_logic; --knapp for forhåndsdefinert string
 		  
-		  -- 7-segmentdisplay
+		  -- --------------7-segmentdisplay----------------------------------
         hex0 : out std_logic_vector(7 downto 0);
         hex1 : out std_logic_vector(7 downto 0);
         hex2 : out std_logic_vector(7 downto 0);
