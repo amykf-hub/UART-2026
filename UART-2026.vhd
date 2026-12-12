@@ -15,7 +15,7 @@ entity UART is
 end entity UART;
 
 architecture RTL of UART is
-	signal rx_tick, tx_baud, disp_baud    : std_logic;
+	 signal rx_tick, tx_baud, disp_baud    : std_logic;
     signal rx_done, tx_busy, tx_start     : std_logic;
     signal read_en, read_valid            : std_logic;
     signal rx_data, tx_data, read_data    : std_logic_vector(7 downto 0);
