@@ -1,3 +1,5 @@
+Baud generator
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -27,7 +29,7 @@ architecture rtl of baud_generator is
     signal baud_clk_counter : integer range 0 to 1000 := 0;
 	 
 	--For å telle 8 ticks for Rx og én for Tx
-	 signal tx_counter : natural range from 0 to OVERSAMPLE - 1 := 0;
+	 signal tx_counter : natural range 0 to (OVERSAMPLE - 1) := 0;
 
 begin
 	process(baud_sel)
@@ -54,12 +56,12 @@ begin
 		  rx_tick <= '0';
 		  tx_baud <= '0';
 			
-            if baud_clk_counter = M - 1 then
+            if baud_clk_counter >= M - 1 then
                 baud_clk_counter <= 0;
 					 rx_tick <= '1';
 					 
-					 if tx_counter = OVERSAMPLE - 1 then
-						tx_counter <= '0';
+					 if tx_counter <= OVERSAMPLE - 1 then
+						tx_counter <= 0;
 						tx_baud <= '1';
 					 else
 						tx_counter <= tx_counter + 1;
