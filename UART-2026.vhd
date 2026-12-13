@@ -77,8 +77,6 @@ CTRL_inst : entity work.CTRL_modul
         hex4       => HEX4,
         hex5       => HEX5
     );
-		
-
 
 FIFO_inst : entity work.FIFO_modul 
 		port map (
