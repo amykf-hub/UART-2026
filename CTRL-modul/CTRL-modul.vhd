@@ -12,6 +12,7 @@ entity CTRL_modul is
 		  		  
 		  -----------------RX signaler--------------------------------------
 		  rx_data 			: in std_logic_vector (7 downto 0);
+		  --rx_data 			: in std_logic_vector (7 downto 0);
 		  rx_done 			: in std_logic;
 		  		  
 		  -----------------TX signaler---------------------------------------
@@ -58,8 +59,8 @@ architecture rtl of CTRL_modul is
 	---Signaler til display prosessene
 	signal data_to_disp		: std_logic_vector(7 downto 0) := (others => '0');
 	signal segment_display 	: std_logic_vector(7 downto 0);
-	signal disp_baud_d : std_logic;
-	signal led_flag : std_logic; 
+	signal disp_baud_d 		: std_logic;
+	signal led_flag 			: std_logic; 
 	
 	
 	

@@ -1,0 +1,715 @@
+-- Copyright (C) 2025  Altera Corporation. All rights reserved.
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and any partner logic 
+-- functions, and any output files from any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, the Altera Quartus Prime License Agreement,
+-- the Altera IP License Agreement, or other applicable license
+-- agreement, including, without limitation, that your use is for
+-- the sole purpose of programming logic devices manufactured by
+-- Altera and sold by Altera or its authorized distributors.  Please
+-- refer to the Altera Software License Subscription Agreements 
+-- on the Quartus Prime software download page.
+--A1L52 is Add1~1
+A1L52 = CARRY(!baud_sel[1]);
+
+
+--A1L53 is Add1~2
+A1L53 = (A1L52 & (((baud_sel[1]) # (!A1L179)))) # (!A1L52 & (!baud_sel[1] & (A1L179)));
+
+--A1L54 is Add1~3
+A1L54 = CARRY((!baud_sel[1] & (A1L179 & !A1L52)));
+
+
+--A1L55 is Add1~4
+A1L55 = (baud_sel[0] & ((GND) # (!A1L54))) # (!baud_sel[0] & (A1L54 $ (GND)));
+
+--A1L56 is Add1~5
+A1L56 = CARRY((baud_sel[0]) # (!A1L54));
+
+
+--A1L57 is Add1~6
+A1L57 = (baud_sel[0] & (((!A1L56)))) # (!baud_sel[0] & ((baud_sel[1] & (!A1L56)) # (!baud_sel[1] & (A1L56 & VCC))));
+
+--A1L58 is Add1~7
+A1L58 = CARRY((!A1L56 & ((baud_sel[0]) # (baud_sel[1]))));
+
+
+--A1L59 is Add1~8
+A1L59 = (A1L58 & ((((baud_sel[0] & baud_sel[1]))))) # (!A1L58 & (((baud_sel[0] & baud_sel[1])) # (GND)));
+
+--A1L60 is Add1~9
+A1L60 = CARRY(((baud_sel[0] & baud_sel[1])) # (!A1L58));
+
+
+--A1L61 is Add1~10
+A1L61 = (baud_sel[1] & (A1L60 & VCC)) # (!baud_sel[1] & (!A1L60));
+
+--A1L62 is Add1~11
+A1L62 = CARRY((!baud_sel[1] & !A1L60));
+
+
+--A1L63 is Add1~12
+A1L63 = (A1L62 & ((((baud_sel[0] & !baud_sel[1]))))) # (!A1L62 & (((baud_sel[0] & !baud_sel[1])) # (GND)));
+
+--A1L64 is Add1~13
+A1L64 = CARRY(((baud_sel[0] & !baud_sel[1])) # (!A1L62));
+
+
+--A1L65 is Add1~14
+A1L65 = (baud_sel[0] & (!A1L64)) # (!baud_sel[0] & (A1L64 & VCC));
+
+--A1L66 is Add1~15
+A1L66 = CARRY((baud_sel[0] & !A1L64));
+
+
+--A1L67 is Add1~16
+A1L67 = (A1L66 & ((((baud_sel[0] & !baud_sel[1]))))) # (!A1L66 & (((baud_sel[0] & !baud_sel[1])) # (GND)));
+
+--A1L68 is Add1~17
+A1L68 = CARRY(((baud_sel[0] & !baud_sel[1])) # (!A1L66));
+
+
+--A1L69 is Add1~18
+A1L69 = (baud_sel[0] & (((!A1L68)))) # (!baud_sel[0] & ((baud_sel[1] & (!A1L68)) # (!baud_sel[1] & (A1L68 & VCC))));
+
+--A1L70 is Add1~19
+A1L70 = CARRY((!A1L68 & ((baud_sel[0]) # (baud_sel[1]))));
+
+
+--A1L71 is Add1~20
+A1L71 = A1L70 $ (GND);
+
+--A1L72 is Add1~21
+A1L72 = CARRY(!A1L70);
+
+
+--baud_clk_counter[9] is baud_clk_counter[9]
+--register power-up is low
+
+baud_clk_counter[9] = DFFEAS(A1L104, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[8] is baud_clk_counter[8]
+--register power-up is low
+
+baud_clk_counter[8] = DFFEAS(A1L101, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[7] is baud_clk_counter[7]
+--register power-up is low
+
+baud_clk_counter[7] = DFFEAS(A1L98, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[6] is baud_clk_counter[6]
+--register power-up is low
+
+baud_clk_counter[6] = DFFEAS(A1L95, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[5] is baud_clk_counter[5]
+--register power-up is low
+
+baud_clk_counter[5] = DFFEAS(A1L92, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[4] is baud_clk_counter[4]
+--register power-up is low
+
+baud_clk_counter[4] = DFFEAS(A1L89, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[3] is baud_clk_counter[3]
+--register power-up is low
+
+baud_clk_counter[3] = DFFEAS(A1L86, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[2] is baud_clk_counter[2]
+--register power-up is low
+
+baud_clk_counter[2] = DFFEAS(A1L83, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[1] is baud_clk_counter[1]
+--register power-up is low
+
+baud_clk_counter[1] = DFFEAS(A1L80, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--baud_clk_counter[0] is baud_clk_counter[0]
+--register power-up is low
+
+baud_clk_counter[0] = DFFEAS(A1L77, clk, rst,  ,  ,  ,  , A1L178,  );
+
+
+--A1L159 is LessThan0~1
+A1L159 = CARRY((!baud_clk_counter[0] & baud_sel[1]));
+
+
+--A1L161 is LessThan0~3
+A1L161 = CARRY((baud_clk_counter[1] & ((!A1L159) # (!A1L53))) # (!baud_clk_counter[1] & (!A1L53 & !A1L159)));
+
+
+--A1L163 is LessThan0~5
+A1L163 = CARRY((baud_clk_counter[2] & (A1L55 & !A1L161)) # (!baud_clk_counter[2] & ((A1L55) # (!A1L161))));
+
+
+--A1L165 is LessThan0~7
+A1L165 = CARRY((baud_clk_counter[3] & ((!A1L163) # (!A1L57))) # (!baud_clk_counter[3] & (!A1L57 & !A1L163)));
+
+
+--A1L167 is LessThan0~9
+A1L167 = CARRY((baud_clk_counter[4] & (A1L59 & !A1L165)) # (!baud_clk_counter[4] & ((A1L59) # (!A1L165))));
+
+
+--A1L169 is LessThan0~11
+A1L169 = CARRY((baud_clk_counter[5] & ((!A1L167) # (!A1L61))) # (!baud_clk_counter[5] & (!A1L61 & !A1L167)));
+
+
+--A1L171 is LessThan0~13
+A1L171 = CARRY((baud_clk_counter[6] & (A1L63 & !A1L169)) # (!baud_clk_counter[6] & ((A1L63) # (!A1L169))));
+
+
+--A1L173 is LessThan0~15
+A1L173 = CARRY((baud_clk_counter[7] & ((!A1L171) # (!A1L65))) # (!baud_clk_counter[7] & (!A1L65 & !A1L171)));
+
+
+--A1L175 is LessThan0~17
+A1L175 = CARRY((baud_clk_counter[8] & (A1L67 & !A1L173)) # (!baud_clk_counter[8] & ((A1L67) # (!A1L173))));
+
+
+--A1L176 is LessThan0~18
+A1L176 = (baud_clk_counter[9] & (A1L69 & A1L175)) # (!baud_clk_counter[9] & ((A1L69) # (A1L175)));
+
+
+--A1L73 is Add1~22
+A1L73 = !A1L72;
+
+
+--A1L77 is baud_clk_counter[0]~10
+A1L77 = baud_clk_counter[0] $ (VCC);
+
+--A1L78 is baud_clk_counter[0]~11
+A1L78 = CARRY(baud_clk_counter[0]);
+
+
+--A1L80 is baud_clk_counter[1]~12
+A1L80 = (baud_clk_counter[1] & (!A1L78)) # (!baud_clk_counter[1] & ((A1L78) # (GND)));
+
+--A1L81 is baud_clk_counter[1]~13
+A1L81 = CARRY((!A1L78) # (!baud_clk_counter[1]));
+
+
+--A1L83 is baud_clk_counter[2]~14
+A1L83 = (baud_clk_counter[2] & (A1L81 $ (GND))) # (!baud_clk_counter[2] & (!A1L81 & VCC));
+
+--A1L84 is baud_clk_counter[2]~15
+A1L84 = CARRY((baud_clk_counter[2] & !A1L81));
+
+
+--A1L86 is baud_clk_counter[3]~16
+A1L86 = (baud_clk_counter[3] & (!A1L84)) # (!baud_clk_counter[3] & ((A1L84) # (GND)));
+
+--A1L87 is baud_clk_counter[3]~17
+A1L87 = CARRY((!A1L84) # (!baud_clk_counter[3]));
+
+
+--A1L89 is baud_clk_counter[4]~18
+A1L89 = (baud_clk_counter[4] & (A1L87 $ (GND))) # (!baud_clk_counter[4] & (!A1L87 & VCC));
+
+--A1L90 is baud_clk_counter[4]~19
+A1L90 = CARRY((baud_clk_counter[4] & !A1L87));
+
+
+--A1L92 is baud_clk_counter[5]~20
+A1L92 = (baud_clk_counter[5] & (!A1L90)) # (!baud_clk_counter[5] & ((A1L90) # (GND)));
+
+--A1L93 is baud_clk_counter[5]~21
+A1L93 = CARRY((!A1L90) # (!baud_clk_counter[5]));
+
+
+--A1L95 is baud_clk_counter[6]~22
+A1L95 = (baud_clk_counter[6] & (A1L93 $ (GND))) # (!baud_clk_counter[6] & (!A1L93 & VCC));
+
+--A1L96 is baud_clk_counter[6]~23
+A1L96 = CARRY((baud_clk_counter[6] & !A1L93));
+
+
+--A1L98 is baud_clk_counter[7]~24
+A1L98 = (baud_clk_counter[7] & (!A1L96)) # (!baud_clk_counter[7] & ((A1L96) # (GND)));
+
+--A1L99 is baud_clk_counter[7]~25
+A1L99 = CARRY((!A1L96) # (!baud_clk_counter[7]));
+
+
+--A1L101 is baud_clk_counter[8]~26
+A1L101 = (baud_clk_counter[8] & (A1L99 $ (GND))) # (!baud_clk_counter[8] & (!A1L99 & VCC));
+
+--A1L102 is baud_clk_counter[8]~27
+A1L102 = CARRY((baud_clk_counter[8] & !A1L99));
+
+
+--A1L104 is baud_clk_counter[9]~28
+A1L104 = baud_clk_counter[9] $ (A1L102);
+
+
+--A1L1 is Add0~0
+A1L1 = disp_counter[0] $ (VCC);
+
+--A1L2 is Add0~1
+A1L2 = CARRY(disp_counter[0]);
+
+
+--A1L3 is Add0~2
+A1L3 = (disp_counter[1] & (!A1L2)) # (!disp_counter[1] & ((A1L2) # (GND)));
+
+--A1L4 is Add0~3
+A1L4 = CARRY((!A1L2) # (!disp_counter[1]));
+
+
+--A1L5 is Add0~4
+A1L5 = (disp_counter[2] & (A1L4 $ (GND))) # (!disp_counter[2] & (!A1L4 & VCC));
+
+--A1L6 is Add0~5
+A1L6 = CARRY((disp_counter[2] & !A1L4));
+
+
+--A1L7 is Add0~6
+A1L7 = (disp_counter[3] & (!A1L6)) # (!disp_counter[3] & ((A1L6) # (GND)));
+
+--A1L8 is Add0~7
+A1L8 = CARRY((!A1L6) # (!disp_counter[3]));
+
+
+--A1L9 is Add0~8
+A1L9 = (disp_counter[4] & (A1L8 $ (GND))) # (!disp_counter[4] & (!A1L8 & VCC));
+
+--A1L10 is Add0~9
+A1L10 = CARRY((disp_counter[4] & !A1L8));
+
+
+--A1L11 is Add0~10
+A1L11 = (disp_counter[5] & (!A1L10)) # (!disp_counter[5] & ((A1L10) # (GND)));
+
+--A1L12 is Add0~11
+A1L12 = CARRY((!A1L10) # (!disp_counter[5]));
+
+
+--A1L13 is Add0~12
+A1L13 = (disp_counter[6] & (A1L12 $ (GND))) # (!disp_counter[6] & (!A1L12 & VCC));
+
+--A1L14 is Add0~13
+A1L14 = CARRY((disp_counter[6] & !A1L12));
+
+
+--A1L15 is Add0~14
+A1L15 = (disp_counter[7] & (!A1L14)) # (!disp_counter[7] & ((A1L14) # (GND)));
+
+--A1L16 is Add0~15
+A1L16 = CARRY((!A1L14) # (!disp_counter[7]));
+
+
+--A1L17 is Add0~16
+A1L17 = (disp_counter[8] & (A1L16 $ (GND))) # (!disp_counter[8] & (!A1L16 & VCC));
+
+--A1L18 is Add0~17
+A1L18 = CARRY((disp_counter[8] & !A1L16));
+
+
+--A1L19 is Add0~18
+A1L19 = (disp_counter[9] & (!A1L18)) # (!disp_counter[9] & ((A1L18) # (GND)));
+
+--A1L20 is Add0~19
+A1L20 = CARRY((!A1L18) # (!disp_counter[9]));
+
+
+--A1L21 is Add0~20
+A1L21 = (disp_counter[10] & (A1L20 $ (GND))) # (!disp_counter[10] & (!A1L20 & VCC));
+
+--A1L22 is Add0~21
+A1L22 = CARRY((disp_counter[10] & !A1L20));
+
+
+--A1L23 is Add0~22
+A1L23 = (disp_counter[11] & (!A1L22)) # (!disp_counter[11] & ((A1L22) # (GND)));
+
+--A1L24 is Add0~23
+A1L24 = CARRY((!A1L22) # (!disp_counter[11]));
+
+
+--A1L25 is Add0~24
+A1L25 = (disp_counter[12] & (A1L24 $ (GND))) # (!disp_counter[12] & (!A1L24 & VCC));
+
+--A1L26 is Add0~25
+A1L26 = CARRY((disp_counter[12] & !A1L24));
+
+
+--A1L27 is Add0~26
+A1L27 = (disp_counter[13] & (!A1L26)) # (!disp_counter[13] & ((A1L26) # (GND)));
+
+--A1L28 is Add0~27
+A1L28 = CARRY((!A1L26) # (!disp_counter[13]));
+
+
+--A1L29 is Add0~28
+A1L29 = (disp_counter[14] & (A1L28 $ (GND))) # (!disp_counter[14] & (!A1L28 & VCC));
+
+--A1L30 is Add0~29
+A1L30 = CARRY((disp_counter[14] & !A1L28));
+
+
+--A1L31 is Add0~30
+A1L31 = (disp_counter[15] & (!A1L30)) # (!disp_counter[15] & ((A1L30) # (GND)));
+
+--A1L32 is Add0~31
+A1L32 = CARRY((!A1L30) # (!disp_counter[15]));
+
+
+--A1L33 is Add0~32
+A1L33 = (disp_counter[16] & (A1L32 $ (GND))) # (!disp_counter[16] & (!A1L32 & VCC));
+
+--A1L34 is Add0~33
+A1L34 = CARRY((disp_counter[16] & !A1L32));
+
+
+--A1L35 is Add0~34
+A1L35 = (disp_counter[17] & (!A1L34)) # (!disp_counter[17] & ((A1L34) # (GND)));
+
+--A1L36 is Add0~35
+A1L36 = CARRY((!A1L34) # (!disp_counter[17]));
+
+
+--A1L37 is Add0~36
+A1L37 = (disp_counter[18] & (A1L36 $ (GND))) # (!disp_counter[18] & (!A1L36 & VCC));
+
+--A1L38 is Add0~37
+A1L38 = CARRY((disp_counter[18] & !A1L36));
+
+
+--A1L39 is Add0~38
+A1L39 = (disp_counter[19] & (!A1L38)) # (!disp_counter[19] & ((A1L38) # (GND)));
+
+--A1L40 is Add0~39
+A1L40 = CARRY((!A1L38) # (!disp_counter[19]));
+
+
+--A1L41 is Add0~40
+A1L41 = (disp_counter[20] & (A1L40 $ (GND))) # (!disp_counter[20] & (!A1L40 & VCC));
+
+--A1L42 is Add0~41
+A1L42 = CARRY((disp_counter[20] & !A1L40));
+
+
+--A1L43 is Add0~42
+A1L43 = (disp_counter[21] & (!A1L42)) # (!disp_counter[21] & ((A1L42) # (GND)));
+
+--A1L44 is Add0~43
+A1L44 = CARRY((!A1L42) # (!disp_counter[21]));
+
+
+--A1L45 is Add0~44
+A1L45 = (disp_counter[22] & (A1L44 $ (GND))) # (!disp_counter[22] & (!A1L44 & VCC));
+
+--A1L46 is Add0~45
+A1L46 = CARRY((disp_counter[22] & !A1L44));
+
+
+--A1L47 is Add0~46
+A1L47 = (disp_counter[23] & (!A1L46)) # (!disp_counter[23] & ((A1L46) # (GND)));
+
+--A1L48 is Add0~47
+A1L48 = CARRY((!A1L46) # (!disp_counter[23]));
+
+
+--A1L49 is Add0~48
+A1L49 = disp_counter[24] $ (!A1L48);
+
+
+--tx_baud is tx_baud
+tx_baud = OUTPUT(A1L184Q);
+
+
+--rx_tick is rx_tick
+rx_tick = OUTPUT(A1L182Q);
+
+
+--disp_baud is disp_baud
+disp_baud = OUTPUT(A1L111Q);
+
+
+--A1L184Q is tx_baud~reg0
+--register power-up is low
+
+A1L184Q = DFFEAS(A1L178, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L182Q is rx_tick~reg0
+--register power-up is low
+
+A1L182Q = DFFEAS(A1L178, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L111Q is disp_baud~reg0
+--register power-up is low
+
+A1L111Q = DFFEAS(A1L157, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--baud_sel[0] is baud_sel[0]
+baud_sel[0] = INPUT();
+
+
+--baud_sel[1] is baud_sel[1]
+baud_sel[1] = INPUT();
+
+
+--A1L179 is Mux0~0
+A1L179 = (baud_sel[0]) # (baud_sel[1]);
+
+
+--A1L178 is LessThan0~20
+A1L178 = (A1L73) # ((!A1L71 & !A1L176));
+
+
+--clk is clk
+clk = INPUT();
+
+
+--rst is rst
+rst = INPUT();
+
+
+--disp_counter[24] is disp_counter[24]
+--register power-up is low
+
+disp_counter[24] = DFFEAS(A1L138, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[22] is disp_counter[22]
+--register power-up is low
+
+disp_counter[22] = DFFEAS(A1L139, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[21] is disp_counter[21]
+--register power-up is low
+
+disp_counter[21] = DFFEAS(A1L140, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[23] is disp_counter[23]
+--register power-up is low
+
+disp_counter[23] = DFFEAS(A1L47, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L150 is Equal0~0
+A1L150 = (disp_counter[24] & (disp_counter[22] & (disp_counter[21] & !disp_counter[23])));
+
+
+--disp_counter[20] is disp_counter[20]
+--register power-up is low
+
+disp_counter[20] = DFFEAS(A1L141, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[19] is disp_counter[19]
+--register power-up is low
+
+disp_counter[19] = DFFEAS(A1L142, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[18] is disp_counter[18]
+--register power-up is low
+
+disp_counter[18] = DFFEAS(A1L143, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[17] is disp_counter[17]
+--register power-up is low
+
+disp_counter[17] = DFFEAS(A1L35, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L151 is Equal0~1
+A1L151 = (disp_counter[20] & (disp_counter[19] & (disp_counter[18] & !disp_counter[17])));
+
+
+--disp_counter[16] is disp_counter[16]
+--register power-up is low
+
+disp_counter[16] = DFFEAS(A1L144, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[14] is disp_counter[14]
+--register power-up is low
+
+disp_counter[14] = DFFEAS(A1L145, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[13] is disp_counter[13]
+--register power-up is low
+
+disp_counter[13] = DFFEAS(A1L146, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[15] is disp_counter[15]
+--register power-up is low
+
+disp_counter[15] = DFFEAS(A1L31, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L152 is Equal0~2
+A1L152 = (disp_counter[16] & (disp_counter[14] & (disp_counter[13] & !disp_counter[15])));
+
+
+--disp_counter[12] is disp_counter[12]
+--register power-up is low
+
+disp_counter[12] = DFFEAS(A1L147, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[11] is disp_counter[11]
+--register power-up is low
+
+disp_counter[11] = DFFEAS(A1L148, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[10] is disp_counter[10]
+--register power-up is low
+
+disp_counter[10] = DFFEAS(A1L21, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[9] is disp_counter[9]
+--register power-up is low
+
+disp_counter[9] = DFFEAS(A1L19, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L153 is Equal0~3
+A1L153 = (disp_counter[12] & (disp_counter[11] & (!disp_counter[10] & !disp_counter[9])));
+
+
+--A1L154 is Equal0~4
+A1L154 = (A1L150 & (A1L151 & (A1L152 & A1L153)));
+
+
+--disp_counter[5] is disp_counter[5]
+--register power-up is low
+
+disp_counter[5] = DFFEAS(A1L11, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[8] is disp_counter[8]
+--register power-up is low
+
+disp_counter[8] = DFFEAS(A1L17, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[7] is disp_counter[7]
+--register power-up is low
+
+disp_counter[7] = DFFEAS(A1L15, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[6] is disp_counter[6]
+--register power-up is low
+
+disp_counter[6] = DFFEAS(A1L149, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L155 is Equal0~5
+A1L155 = (disp_counter[5] & (!disp_counter[8] & (!disp_counter[7] & !disp_counter[6])));
+
+
+--disp_counter[0] is disp_counter[0]
+--register power-up is low
+
+disp_counter[0] = DFFEAS(A1L1, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[4] is disp_counter[4]
+--register power-up is low
+
+disp_counter[4] = DFFEAS(A1L9, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[3] is disp_counter[3]
+--register power-up is low
+
+disp_counter[3] = DFFEAS(A1L7, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[2] is disp_counter[2]
+--register power-up is low
+
+disp_counter[2] = DFFEAS(A1L5, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--disp_counter[1] is disp_counter[1]
+--register power-up is low
+
+disp_counter[1] = DFFEAS(A1L3, clk, rst,  ,  ,  ,  ,  ,  );
+
+
+--A1L156 is Equal0~6
+A1L156 = (disp_counter[4] & (disp_counter[3] & (disp_counter[2] & disp_counter[1])));
+
+
+--A1L157 is Equal0~7
+A1L157 = (A1L154 & (A1L155 & (disp_counter[0] & A1L156)));
+
+
+--A1L138 is disp_counter~0
+A1L138 = (A1L49 & !A1L157);
+
+
+--A1L139 is disp_counter~1
+A1L139 = (A1L45 & !A1L157);
+
+
+--A1L140 is disp_counter~2
+A1L140 = (A1L43 & !A1L157);
+
+
+--A1L141 is disp_counter~3
+A1L141 = (A1L41 & !A1L157);
+
+
+--A1L142 is disp_counter~4
+A1L142 = (A1L39 & !A1L157);
+
+
+--A1L143 is disp_counter~5
+A1L143 = (A1L37 & !A1L157);
+
+
+--A1L144 is disp_counter~6
+A1L144 = (A1L33 & !A1L157);
+
+
+--A1L145 is disp_counter~7
+A1L145 = (A1L29 & !A1L157);
+
+
+--A1L146 is disp_counter~8
+A1L146 = (A1L27 & !A1L157);
+
+
+--A1L147 is disp_counter~9
+A1L147 = (A1L25 & !A1L157);
+
+
+--A1L148 is disp_counter~10
+A1L148 = (A1L23 & !A1L157);
+
+
+--A1L149 is disp_counter~11
+A1L149 = (A1L13 & !A1L157);
+
+

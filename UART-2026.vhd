@@ -26,8 +26,9 @@ baud_gen_inst : entity work.baud_generator
         clk      => MAX10_CLK1_50,
         rst      => KEY(0),
         baud_sel => SW(1 downto 0), -- SW1 og SW0 velger baudrate
-        rx       => rx_tick,
-        tx       => tx_baud
+        rx_tick  => rx_tick,
+        tx_baud  => tx_baud,
+		  disp_baud=> disp_baud
     );
 	 
 rx_inst : entity work.rx_modul
@@ -91,6 +92,6 @@ FIFO_inst : entity work.FIFO_modul
 		buffer_empty		=> open,
 		buffer_full			=> open,
 		buffer_count 		=> open
-
 		);
+
 end architecture RTL;
