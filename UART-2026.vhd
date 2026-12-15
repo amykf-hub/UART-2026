@@ -19,12 +19,16 @@ architecture RTL of UART is
     signal rx_done, tx_busy, tx_start     : std_logic;
     signal read_en, read_valid            : std_logic;
     signal rx_data, tx_data, read_data    : std_logic_vector(7 downto 0);
+	 signal rst										: std_logic;
 begin
 -- I port map for baud_generator:
+	
+	rst <= not KEY(0);
+	
 baud_gen_inst : entity work.baud_generator
     port map (
         clk      => MAX10_CLK1_50,
-        rst      => KEY(0),
+        rst      => rst,
         baud_sel => SW(1 downto 0), -- SW1 og SW0 velger baudrate
         rx_tick  => rx_tick,
         tx_baud  => tx_baud,
@@ -34,7 +38,7 @@ baud_gen_inst : entity work.baud_generator
 rx_inst : entity work.rx_modul
     port map (
         clk      			=> MAX10_CLK1_50,
-        rst      			=> KEY(0),
+        rst      			=> rst,
 		  parity_control  => SW(2),
         rx_tick         => rx_tick,
         rx_in 				=> uart_rx,
@@ -46,7 +50,7 @@ rx_inst : entity work.rx_modul
 tx_inst : entity work.tx_modul
 		port map (
 		clk 					=> MAX10_CLK1_50,
-		rst					=> KEY(0),
+		rst					=> rst,
       parity_control    => SW(2),
 		tx_baud 				=> tx_baud,
 		tx_start 			=> tx_start,
@@ -58,7 +62,7 @@ tx_inst : entity work.tx_modul
 CTRL_inst : entity work.CTRL_modul
     port map (
         clk        => MAX10_CLK1_50,
-        rst        => KEY(0),
+        rst        => rst,
         disp_baud  => disp_baud,
         rx_data    => rx_data,
         rx_done    => rx_done,
@@ -81,7 +85,7 @@ CTRL_inst : entity work.CTRL_modul
 FIFO_inst : entity work.FIFO_modul 
 		port map (
 		clk 					=> MAX10_CLK1_50,
-		rst					=> KEY(0),
+		rst					=> rst,
 		rx_done 				=> rx_done,
 		rx_data				=> rx_data,
 		read_en				=> read_en,

@@ -143,7 +143,6 @@ begin
 	p_ctrl : process(clk,rst)
 	begin 
 	
-		
 		if rst = '0' then
 			state 					<= IDLE;
 			tx_start 				<= '0';
@@ -153,7 +152,7 @@ begin
 			rx_done_flag 			<= '0';
 			rx_done_data 			<= (others => '0');
 			ctrl_data 				<= (others => '0');
-			btn_prev					<= '0';
+			btn_prev					<= '1';
 			
 		elsif rising_edge(clk) then
 		
@@ -161,7 +160,7 @@ begin
 			btn_prev <= btn_in;
 			
 			--registrerer knappetrykk
-			if btn_in = '1' and btn_prev = '0' then
+			if btn_in = '0' and btn_prev = '1' then
 				btn_pressed <= '1';
 			end if;
 			
