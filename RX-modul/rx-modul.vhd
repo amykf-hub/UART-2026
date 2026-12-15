@@ -155,11 +155,11 @@ begin
 													
 								if parity_bit_check = majority_set then
 									parity_wrong <= '0';
+									state <= STOPP;
 								else
 									parity_wrong <= '1';
+									state <= IDLE;
 								end if;
-								
-								state <= STOPP;
 									
 							else	
 								samples_reg(sample_count) <= rx_in;

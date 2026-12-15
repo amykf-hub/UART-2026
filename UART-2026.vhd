@@ -23,13 +23,13 @@ architecture RTL of UART is
 begin
 -- I port map for baud_generator:
 	
-	rst <= not KEY(0);
+	rst <= KEY(0);
 	
 baud_gen_inst : entity work.baud_generator
     port map (
         clk      => MAX10_CLK1_50,
         rst      => rst,
-        baud_sel => SW(1 downto 0), -- SW1 og SW0 velger baudrate
+        baud_sel => SW(3 downto 0), 
         rx_tick  => rx_tick,
         tx_baud  => tx_baud,
 		  disp_baud=> disp_baud
@@ -39,7 +39,7 @@ rx_inst : entity work.rx_modul
     port map (
         clk      			=> MAX10_CLK1_50,
         rst      			=> rst,
-		  parity_control  => SW(2),
+		  parity_control  => SW(9),
         rx_tick         => rx_tick,
         rx_in 				=> uart_rx,
 		  parity_wrong 	=> open,
@@ -51,7 +51,7 @@ tx_inst : entity work.tx_modul
 		port map (
 		clk 					=> MAX10_CLK1_50,
 		rst					=> rst,
-      parity_control    => SW(2),
+      parity_control    => SW(9),
 		tx_baud 				=> tx_baud,
 		tx_start 			=> tx_start,
 		tx_in 				=> tx_data,
