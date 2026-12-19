@@ -58,7 +58,7 @@ architecture SimulationModel of CTRL_modul_tb is
 
    -- Brukergrensesnitt
    signal led_blink : std_logic;
-   signal btn_in    : std_logic := '0';
+   signal btn_in    : std_logic := '1';
 
    -- 7-segmentdisplay
    signal hex0 : std_logic_vector(7 downto 0);
@@ -161,11 +161,11 @@ begin
       begin
          wait until falling_edge(clk);
 
-         btn_in <= '1';
+         btn_in <= '0';
 
          wait for c_ClkPer;
 
-         btn_in <= '0';
+         btn_in <= '1';
 
       end procedure press_button;
 
@@ -384,7 +384,7 @@ begin
 
       wait until falling_edge(clk);
 
-      btn_in <= '1';
+      btn_in <= '0';
 
       for i in 0 to 7 loop
 
@@ -398,7 +398,7 @@ begin
 
       wait until falling_edge(clk);
 
-      btn_in <= '0';
+      btn_in <= '1';
 
       check_no_tx(5);
 
