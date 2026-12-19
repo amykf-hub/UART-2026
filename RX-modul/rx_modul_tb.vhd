@@ -22,7 +22,7 @@ architecture SimulationModel of rx_modul_tb is
    --Signal for klokke
    signal clk      : std_logic := '0';
    signal rst      : std_logic := '0';
-	signal baud_sel : std_logic_vector (1 downto 0);
+	signal baud_sel : std_logic_vector (3 downto 0);
 	
 	--Signal fra baud_generator
 	signal rx_tick  : std_logic := '0';
@@ -32,16 +32,24 @@ architecture SimulationModel of rx_modul_tb is
 	signal rx_data  	  : std_logic_vector(7 downto 0);
 	signal rx_done  	  : std_logic;  
 	signal parity_wrong : std_logic := '0';
+
+	signal parity_control : std_logic := '1';
 	
 	--hente riktig bit tid
-function get_bit_time(sel : std_logic_vector(1 downto 0)) return time is
+function get_bit_time(sel : std_logic_vector(3 downto 0)) return time is
 begin
 	case sel is
-		when "00" => return 104.16 us; --9600
-		when "01" => return 52.08 us;  --19200
-		when "10" => return 25.04 us;  --38400
-		when "11" => return 8.68 us;   --115200
-		when others => return 104.16 us; --9600
+		when "0000" => return 104.1667 us; -- 9600
+		when "0001" => return 10.0 us;     -- 100000
+		when "0010" => return 5.0 us;      -- 200000
+		when "0011" => return 3.3333 us;   -- 300000
+		when "0100" => return 2.5 us;      -- 400000
+		when "0110" => return 1.6667 us;   -- 600000
+		when "0111" => return 1.4286 us;   -- 700000
+		when "1000" => return 1.25 us;     -- 800000
+		when "1001" => return 1.1111 us;   -- 900000
+		when "1010" => return 1.0 us;      -- 1000000
+		when others => return 104.1667 us; -- 9600
 	end case;
 end function;
 
@@ -68,11 +76,12 @@ begin
 	rx_gen_init : entity work.rx_modul 
 		port map (
 		clk          => clk,
-      rst          => rst,
+      		rst          => rst,
+		parity_control => parity_control,
 		rx_in 	    => rx_in,
 		rx_tick	    => rx_tick,
-      rx_data      => rx_data,
-		rx_done 	 	 => rx_done,
+     		rx_data      => rx_data,
+		rx_done 	=> rx_done,
 		parity_wrong => parity_wrong --mottar 1 fra RX-modul når feil oppdages
       );
 
@@ -136,14 +145,14 @@ begin
 --Tester ulike baudrates'
 
 		--Baudrate 9600
-		baud_sel <= "00";
+		baud_sel <= "0000";
 		wait for 10 us;
 
       send_uart_byte("00000001", get_bit_time(baud_sel), parity_err => false);
       wait for 200 us;
 
-		--Baudrate 115200
-		baud_sel <= "11";
+		--Baudrate 1 000 000
+		baud_sel <= "1010";
 		wait for 10 us;
 		
 		send_uart_byte("01010101", get_bit_time(baud_sel), parity_err => true);
