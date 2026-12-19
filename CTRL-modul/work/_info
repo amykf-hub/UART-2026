@@ -1,0 +1,117 @@
+m255
+K4
+z2
+!s12c _opt
+Z0 !s99 nomlopt
+!s11e MIXED_VERSIONS
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/Users/Amy Fiamingo/AppData/Local/quartus
+T_opt
+!i145 1
+!i144 0
+!s110 1796995017
+VV3;D_KYaaDXc:SFREc?]l0
+04 13 15 work ctrl_modul_tb simulationmodel 1
+=1-14755bf0b018-6b1bf7c5-267-df48
+R0
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U2 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work
+tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+OL;O;2025.2;82
+Ectrl_modul
+Z1 w1796994590
+Z2 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z3 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z4 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 18
+Z5 dC:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul
+Z6 8C:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul.vhd
+Z7 FC:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul.vhd
+l0
+L5 1
+V`2iL7i93h;54kfSkO6E<53
+!s100 >GCbX2bM_K`_ikaUh[@EF0
+Z8 OL;C;2025.2;82
+33
+Z9 !s110 1796994997
+!i10b 1
+Z10 !s108 1796994997.000000
+Z11 !s90 -reportprogress|300|-work|work|-2008|-explicit|-vopt|-stats=none|C:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul.vhd|
+Z12 !s107 C:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul.vhd|
+!i113 0
+Z13 o-work work -2008 -explicit
+Z14 tExplicit 1 CvgOpt 0 defaultOptions 1083072464
+Artl
+R2
+R3
+R4
+Z15 DEx4 work 10 ctrl_modul 0 22 `2iL7i93h;54kfSkO6E<53
+!i122 18
+l85
+L44 257
+V_Y_Z1o3LJ7RPZcMR^;=ZN0
+!s100 97RDK:XnH6b;@[OK2bmz<0
+R8
+33
+R9
+!i10b 1
+R10
+R11
+R12
+!i113 0
+R13
+R14
+Ectrl_modul_tb
+Z16 w1796993329
+R2
+R3
+R4
+!i122 19
+R5
+Z17 8C:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul-tb.vhd
+Z18 FC:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul-tb.vhd
+l0
+L9 1
+Vh`KKbaXSMaVPTAQ7`R]bS3
+!s100 Ml341NTonble]Eijk0dRn1
+R8
+33
+R9
+!i10b 1
+R10
+Z19 !s90 -reportprogress|300|-work|work|-2008|-explicit|-vopt|-stats=none|C:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul-tb.vhd|
+Z20 !s107 C:/Users/Amy Fiamingo/git/Projects/UART-2026/CTRL-modul/CTRL-modul-tb.vhd|
+!i113 0
+R13
+R14
+Asimulationmodel
+DPx3 std 3 env 0 22 g[fj8WJKOa<0Y`zWY3UD70
+R15
+R2
+R3
+R4
+DEx4 work 13 ctrl_modul_tb 0 22 h`KKbaXSMaVPTAQ7`R]bS3
+!i122 19
+l71
+L12 581
+VOYzWAdgQ0YR^MnVI0Q6PH3
+!s100 ;1e7eWD882cIUmZb_nJQK0
+R8
+33
+R9
+!i10b 1
+R10
+R19
+R20
+!i113 0
+R13
+R14
