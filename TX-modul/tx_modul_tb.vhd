@@ -22,7 +22,7 @@ architecture SimulationModel of tx_modul_tb is
    --Signal for klokke
    signal clk      : std_logic := '0';
    signal rst      : std_logic := '0';
-	signal baud_sel : std_logic_vector (1 downto 0);
+	signal baud_sel : std_logic_vector (3 downto 0);
 	
 	--Signal fra baud_generator
 	signal rx_tick  : std_logic := '0';
@@ -34,7 +34,8 @@ architecture SimulationModel of tx_modul_tb is
 	signal tx_start  	  : std_logic := '0';
 	signal tx_busy  	  : std_logic;  
 	
-
+	--Signal for m/uten paritetsbit
+	signal parity_control : std_logic := '0';
 
 begin
 
@@ -55,16 +56,17 @@ begin
 		tx_baud 	 => tx_baud	  --tx kommer fra utgang av baud.gen
 		);
 
---Initialisering av rx-modul
+--Initialisering av tx-modul
 	tx_gen_init : entity work.tx_modul 
 		port map (
-		clk          => clk,
-      rst          => rst,
-		tx_in 	    => tx_in,
-		tx_out 	    => tx_out,
-		tx_baud	    => tx_baud,
-      tx_start     => tx_start,
-		tx_busy 	 	 => tx_busy
+		clk         	=> clk,
+     		rst         	=> rst,
+		tx_in 	    	=> tx_in,
+		tx_out 	    	=> tx_out,
+		tx_baud	   	=> tx_baud,
+      		tx_start     	=> tx_start,
+		tx_busy 	=> tx_busy,
+		parity_control 	=> parity_control
       );
 
 
@@ -110,14 +112,14 @@ begin
 --Tester ulike baudrates'
 
 		--Baudrate 9600
-		baud_sel <= "00";
+		baud_sel <= "0000";
 		wait for 10 us;
 
       start_condition("00000001", 20 ns);
 		wait until tx_busy = '0';
 
-		--Baudrate 115200
-		baud_sel <= "11";
+		--Baudrate 1000000
+		baud_sel <= "1010";
 		wait for 10 us;
 		
 		start_condition("01010101", 20 ns);
