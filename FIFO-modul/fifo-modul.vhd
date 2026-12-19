@@ -42,7 +42,7 @@ architecture rtl of FIFO_modul is
 	 
 	 
 	 ---Procedure som øker og resetter tellerne når de når maks
-	 procedure increment_pointer(signal pointer : inout integer) is
+	 procedure increment_pointer(signal pointer : inout natural range 0 to 16) is
 		begin
 			 if pointer = 16 then
 				  pointer <= 0;
