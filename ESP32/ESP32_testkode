@@ -1,0 +1,64 @@
+// UART TX/RX-test for ESP32
+// TX = GPIO17
+// RX = GPIO16
+// Manuell sending av tall og bokstaver
+
+#define UART_BAUD 1000000 //Bytter mellom 9600, 100 000 til 1 000 000
+#define RX_PIN 16
+#define TX_PIN 17
+
+void setup() {
+  Serial.begin(115200);
+  Serial2.begin(UART_BAUD, SERIAL_8N1, RX_PIN, TX_PIN); //SERIAL_8(E/N)1 for med/uten parity-bit
+
+  delay(1000);
+
+  Serial.println("UART-test startet");
+  Serial.println("Skriv tall 0-9 eller bokstaver A-Z og a-z.");
+}
+
+void loop() {
+  // Send tegn fra Serial Monitor til FPGA
+  while (Serial.available()) {
+    char c = Serial.read();
+
+    // Tillat kun tall og bokstaver
+    if ((c >= '0' && c <= '9') ||
+    (c >= 'A' && c <= 'Z') ||
+    (c >= 'a' && c <= 'z') ||
+    (c == ' ')) {
+
+      Serial2.write((uint8_t)c);
+
+      Serial.print("Sendt:    ");
+      Serial.print(c);
+      Serial.print("  (0x");
+      Serial.print((uint8_t)c, HEX);
+      Serial.println(")");
+    }
+  }
+
+  // Motta data fra FPGA
+  while (Serial2.available()) {
+    uint8_t b = Serial2.read();
+
+    Serial.print("Mottatt:  ");
+
+    // Vis ASCII dersom tegnet er lesbart
+    if (b >= 32 && b < 127) {
+      Serial.print((char)b);
+    } else {
+      Serial.print("Ulesbart tegn");
+    }
+
+    // Vis HEX-verdi
+    Serial.print("  (0x");
+
+    if (b < 0x10) {
+      Serial.print('0');
+    }
+
+    Serial.print(b, HEX);
+    Serial.println(")");
+  }
+}
