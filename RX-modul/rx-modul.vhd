@@ -79,6 +79,8 @@ begin
 		elsif rising_edge(clk) then
 		
 			rx_done <= '0';
+			parity_wrong <= '0';
+
 			if rx_tick = '1' then
 			
 					case state is
@@ -189,11 +191,3 @@ begin
 		end if;
 	end process;
 end architecture RTL;	
-			
-		
-	
-	
-	
-	
-	
-	
